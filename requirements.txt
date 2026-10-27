@@ -1,0 +1,14 @@
+# Python 3.14.0
+torch==2.10.0
+captum==0.7.0
+numpy==2.3.4
+pandas==2.3.3
+pyarrow==22.0.0
+scipy==1.16.3
+scikit-learn==1.7.2
+xgboost==2.1.4
+lightgbm==4.6.0
+umap-learn==0.5.12
+hdbscan==0.8.43
+joblib==1.5.2
+matplotlib==3.10.7
