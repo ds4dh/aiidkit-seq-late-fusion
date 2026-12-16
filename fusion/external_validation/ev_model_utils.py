@@ -1,8 +1,4 @@
-"""Helpers for the steps that run saved models; used with the fusion and fusion_pathogens modules.
-
-Predictors that HCFMB does not collect keep the values given by the STCS cleaning rules (steps 04 and 06);
-for the published models, predictions are averaged over the six Swiss transplant centers.
-"""
+"""Prediction helpers for the saved models."""
 
 import numpy as np
 import torch

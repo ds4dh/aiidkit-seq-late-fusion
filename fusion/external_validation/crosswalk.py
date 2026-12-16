@@ -1,14 +1,7 @@
-"""Mapping of the 100 STCS model predictors onto the HCFMB data (appendix table 10).
+"""Mapping of the STCS model predictors onto the HCFMB data.
 
-Every predictor of config.features_v37 'selected' has one entry (check_complete() enforces it).
-
-status
-  available  same concept and unit, read from one HCFMB column
-  derived    same concept, computed from one or more HCFMB columns
-  partial    concept partly covered (subset of patients, coarser coding or a proxy)
-  absent     not in the HCFMB export; set to missing and filled by the STCS rules
-
-The 'rule' text describes what step 03 implements.
+status: available (same concept and unit), derived (computed from HCFMB columns), partial (partly covered
+or a proxy), absent (not exported; filled by the STCS rules).
 """
 
 from config.features_v37 import V37_FEATURES

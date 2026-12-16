@@ -1,11 +1,7 @@
-"""Paths and shared constants of the external validation (HCFMB, Brazil).
+"""Paths and constants of the external validation.
 
-The STCS feature lists, preprocessing rules, training code and trained models are imported or read,
-never changed. Data paths are relative to the folder the scripts are run from (fusion/external_validation)
-and can be set with environment variables:
-    EV_BRAZIL_DIR   HCFMB export (HCFMB_Brazil_wide_table.csv, infections.csv)
-    EV_STCS_DIR     STCS v3.7 time_step_030d folder (raw splits and processed_cleaned/)
-    EV_STCS38_DIR   STCS v3.8 time_step_030d folder (pathogen-group models)
+Data paths are relative to fusion/external_validation and can be set with EV_BRAZIL_DIR, EV_STCS_DIR
+and EV_STCS38_DIR.
 """
 
 import os

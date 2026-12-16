@@ -1,9 +1,4 @@
-"""Loading and parsing of the HCFMB export.
-
-The export has one row per visit: time_step is the visit index and obs_end_days the day of the visit
-after transplantation (row 0 = transplantation day, pre-transplant fields only).
-Step 03 converts it to the 30-day patient-month grid of the STCS.
-"""
+"""Loading of the HCFMB export (one row per visit) and of the fixed patient split."""
 
 import re
 import numpy as np
