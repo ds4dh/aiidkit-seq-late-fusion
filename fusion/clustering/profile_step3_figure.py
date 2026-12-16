@@ -30,7 +30,11 @@ SPLIT = 'train'
 
 ANCHORS_FIG = [1, 5, 11]
 # Panel titles
-ANCHOR_TITLES = {1: 'M1 (Days 1-30)', 5: 'M5 (Days 121–150)', 11: 'M11 (Days 301–330)'}
+ANCHOR_TITLES = {
+    1: r'$\mathbf{X}_{\mathbf{1}}$ (Days 1-30)',
+    5: r'$\mathbf{X}_{\mathbf{5}}$ (Days 121–150)',
+    11: r'$\mathbf{X}_{\mathbf{11}}$ (Days 301–330)',
+}
 
 # Same number as in profile step 2
 TOP_PER_CLUSTER = 5
