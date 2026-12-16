@@ -1,14 +1,7 @@
-"""Discrimination of Late-Gated within subgroups of the test set (figure 5, appendix figures 2 and 4).
+"""AUROC of Late-Gated within subgroups of the test set, with patient-clustered bootstrap CIs.
 
-Test predictions are averaged across seeds per patient-month. Each patient-month is assigned to:
-  static    recipient sex, age at transplantation, donor type (deceased or living), transplant center
-  temporal  month since transplantation (bins of TEMPORAL_BINNING)
-  bacteria  Gram class and pathogen (from species_next_30d) and infection site (from the episode table);
-            the positive patient-months of each stratum are compared with all negative patient-months
-The AUROC of each stratum gets a 95% CI from N_BOOTSTRAP resamples of patients.
-
-Outputs in OUTPUT_DIR: stratified_overall.csv, stratified_static.csv, stratified_temporal.csv,
-stratified_bacteria.csv
+Subgroups: recipient sex, age, donor type, center, month since transplantation, Gram class, pathogen
+and infection site (positive patient-months of the stratum against all negative patient-months).
 """
 
 import os

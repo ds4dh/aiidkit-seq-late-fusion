@@ -1,13 +1,4 @@
-"""Figures of the subgroup analysis, drawn from the outputs of stratified_bootstrap_stats.py.
-
-  fig_stratification_main      figure 5: AUROC by sex, age and donor type (A) and by center and
-                               infection site (B)
-  fig_stratification_temporal  appendix figure 2: AUROC by month since transplantation, with the
-                               number of positive patient-months per bin
-  fig_stratification_pathogen  appendix figure 4: AUROC by Gram class and pathogen
-
-Rows show the AUROC with its 95% bootstrap CI; n = positive patient-months. Files are saved as .svg and .png.
-"""
+"""Figure 5 and appendix figures 2 and 4 from the outputs of stratified_bootstrap_stats.py."""
 
 import os
 import numpy as np
