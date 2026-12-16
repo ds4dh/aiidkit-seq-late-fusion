@@ -1,12 +1,4 @@
-"""Figure 6 (attribution of Late-Gated), drawn from the outputs of attribution_compute.py.
-
-A: integrated gradients (IG) per test patient-month for the top LONG_TOP_N longitudinal and BASE_TOP_N
-   baseline predictors, with their permutation importance (decrease in AUROC, 95% CI) on the right.
-   Every patient-month is drawn; IG values beyond XLIM are not drawn and are listed in the log.
-B: mean |IG| by month for the first TEMPORAL_N predictors of A.
-C: share of the output logit from each pathway, by month.
-
-The selections and cropped values are written to figure_selection_log.txt.
+"""Figure 6 from the outputs of attribution_compute.py.
 
 Usage: python attribution_plot.py [RUN_DIR [OUTPUT_DIR]]
 """

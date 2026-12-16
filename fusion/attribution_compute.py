@@ -1,30 +1,8 @@
-"""Attribution analysis of Late-Gated (10-seed ensemble, test set); figures are drawn by attribution_plot.py.
+"""Attribution of Late-Gated on the test set (10-seed ensemble): integrated gradients, share of each
+pathway and permutation importance with patient-clustered bootstrap CIs.
 
-1. Integrated gradients (IG) of the output logit at each prediction month, jointly for both inputs.
-   Longitudinal attributions are summed over all months up to the prediction.
-   Nominal baseline predictors enter the model as integer codes, so they are not attributed and keep the
-   patient's values; transplantation year is not attributed either.
-   Reference: zero, i.e. the training mean for continuous inputs and absence (code 0) for binary and
-   categorical inputs.
-2. Share of each pathway: |g * longitudinal logit| / (|g * longitudinal logit| + |(1 - g) * baseline logit|).
-3. Permutation importance: decrease in ensemble AUROC when a predictor is exchanged between patients,
-   with a patient-clustered bootstrap 95% CI and a one-sided p-value, Holm-corrected within each family:
-   both pathways, all baseline predictors, and the DYN_PERM_TOP_N longitudinal predictors with the
-   largest attribution.
-   A longitudinal predictor is replaced by the history of a random other test patient with at least as
-   long a follow-up.
-
-Outputs in OUT_DIR:
-    window_level.npz          attributions and predictor values per patient-month
-    dynamic_attribution.csv   longitudinal predictors: mean |IG| with 95% CI, signed mean, prevalence
-    baseline_attribution.csv  baseline predictors: the same
-    baseline_reference.csv    reference value of each attributed baseline predictor
-    dynamic_by_month.csv      mean |IG| by month
-    pathway_by_month.csv      pathway share and gate by month
-    permutation_pathway.csv, permutation_baseline.csv, permutation_dynamic.csv, permutation_bootstrap.npz
-    run_info.json             settings and checks
-
-Run from fusion/ with USE_LLR = False (figure 6) and USE_LLR = True (log error-ratio figure).
+Nominal baseline predictors and transplantation year are not attributed. Figure: attribution_plot.py.
+Run with USE_LLR = False (figure 6) and USE_LLR = True (log error-ratio figure).
 """
 
 import json
