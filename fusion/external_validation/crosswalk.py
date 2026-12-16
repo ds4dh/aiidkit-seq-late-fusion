@@ -49,7 +49,7 @@ CROSSWALK = {
     'Patient Ethnicity': _e(D, 'patient_ethnicity',
                             'BRANCA->2 (Caucasian); NEGRA->0 (African); AMARELA->1 (Asian); PARDA->3 (Other); NAO DEFINIDA->-1',
                             'PARDA (mixed) has no STCS counterpart.'),
-    'Procedure provider': _e(X, note='Swiss transplant center; for the published model, predictions are averaged '
+    'Procedure provider': _e(X, note='Swiss transplant center; for the model with all predictors, predictions are averaged '
                                     'over the six center codes.'),
     'Re-transplant': _e(D, 're_transplant', '0 -> 0 (First); 1 -> 1 (Re)'),
     'Serology CMV': _e(X, note='Not exported.'),
