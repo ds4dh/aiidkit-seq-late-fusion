@@ -141,29 +141,6 @@ def evaluate(group, new, ref, n_boot):
     return met, delta
 
 
-def write_report(met, delta, feats, seeds, n_boot):
-    tbl = pd.DataFrame([{
-        'group': r.group, 'cohort': r.cohort, 'model': r.model,
-        'positive months / patients': f'{r.positive_months} / {r.positive_patients}',
-        'AUROC (95% CI)': f'{r.AUROC:.3f} ({r.AUROC_lo:.3f}-{r.AUROC_hi:.3f})',
-        'AUPRC (event rate)': f'{r.AUPRC:.3f} ({r.event_rate:.3f})'} for _, r in met.iterrows()])
-    dt = pd.DataFrame([{'group': r.group, 'cohort': r.cohort, 'reference': r.reference,
-                        'Δ AUROC shared − reference (95% CI)': f'{r.delta:+.3f} ({r.lo:+.3f} to {r.hi:+.3f})'}
-                       for _, r in delta.iterrows()])
-    n_s = int((feats.pathway == 'baseline').sum()); n_d = int((feats.pathway == 'longitudinal').sum())
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 11 — pathogen-group models on the shared predictors (trained on STCS only)\n\n'
-                 f'Late-Gated GRU h{HIDDEN}, {len(seeds)}-seed ensembles, trained as the group models with all predictors '
-                 f'(fusion_pathogens settings), inputs restricted to the {n_s + n_d} predictors HCFMB has '
-                 f'({n_s} baseline + {n_d} longitudinal, incl. the 8 pathogen-group history inputs). Scored on '
-                 'the group label (negatives include months with other bacteria, as in step 08). Group model with all predictors '
-                 'model (108) and general model (100): step-08 predictions on the same months. 95% CIs: '
-                 f'{n_boot} patient-clustered bootstrap resamples (paired for Δ).\n\n')
-        fh.write(tbl.to_markdown(index=False) + '\n\n')
-        fh.write('## Paired AUROC difference: shared-predictor group model − reference\n\n'
-                 + dt.to_markdown(index=False) + '\n')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--groups', nargs='+', default=DEFAULT_GROUPS, choices=list(MODELLED_GROUPS))
@@ -196,8 +173,6 @@ def main():
     met, delta = pd.DataFrame(met), pd.DataFrame(delta)
     met.to_csv(OUT / 'metrics.csv', index=False)
     delta.to_csv(OUT / 'delta_auroc.csv', index=False)
-    write_report(met, delta, feats, seeds, args.n_boot)
-    print('\n' + (OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

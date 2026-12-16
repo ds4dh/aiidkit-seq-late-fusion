@@ -196,25 +196,6 @@ def paired_delta(fset, model, ref_name, cohort, df, ref, n_boot):
             'AUROC_model': a, 'AUROC_reference': b, 'delta': diff, 'lo': lo, 'hi': hi}
 
 
-def write_report(met, delta, n_boot, seeds):
-    tbl = pd.DataFrame([{
-        'model': r.model, 'cohort': r.cohort, 'positive months / patients': f'{r.events} / {r.positive_patients}',
-        'AUROC (95% CI)': f'{r.AUROC:.3f} ({r.AUROC_lo:.3f}-{r.AUROC_hi:.3f})',
-        'AUPRC (event rate)': f'{r.AUPRC:.3f} ({r.event_rate:.3f})'} for _, r in met.iterrows()])
-    dt = pd.DataFrame([{'model': r.model, 'cohort': r.cohort,
-                        'Δ AUROC vs general model (95% CI)': f'{r.delta:+.3f} ({r.lo:+.3f} to {r.hi:+.3f})'}
-                       for _, r in delta.iterrows()])
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 09 — Late-Gated retrained on the 42 shared predictors\n\n'
-                 f'GRU h{HIDDEN}, {len(seeds)}-seed ensembles. STCS only: trained, stopped and Platt-scaled on '
-                 'STCS (no HCFMB data). HCFMB only: trained on 640 HCFMB development patients, stopped and '
-                 'Platt-scaled on the other 160. General model = the model with all 100 predictors, step-07 '
-                 f'predictions. The HCFMB test set is used only here. 95% CIs: {n_boot} patient-clustered '
-                 'bootstrap resamples (paired for Δ).\n\n')
-        fh.write(tbl.to_markdown(index=False) + '\n\n')
-        fh.write('## Paired AUROC difference vs the general model\n\n' + dt.to_markdown(index=False) + '\n')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sets', nargs='+', default=['shared42'], choices=list(FEATURE_SETS))
@@ -259,8 +240,6 @@ def main():
     met.to_csv(OUT / 'metrics.csv', index=False)
     delta.to_csv(OUT / 'delta_auroc.csv', index=False)
     pd.DataFrame(feats).to_csv(OUT / 'features.csv', index=False)
-    write_report(met, delta, args.n_boot, seeds)
-    print('\n' + (OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

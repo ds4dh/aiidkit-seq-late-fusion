@@ -141,15 +141,7 @@ def main():
     summ = pd.DataFrame(rows)
     summ.to_csv(OUT / 'group_summary.csv', index=False)
 
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 06 — HCFMB in the v3.8 format of the pathogen-group models\n\n')
-        fh.write(f'Original STCS v3.8 cleaned files reproduced exactly: **{ok}**\n\n'
-                 + checks.to_markdown(index=False) + '\n\n')
-        fh.write(f'- HCFMB v3.8 cleaned: {br.patientkey.nunique()} transplants (all eligible; select with the '
-                 f'step-05 split), {len(br)} rows, {br.shape[1] - 1} columns, same order as STCS v3.8\n\n')
-        fh.write('## Pathogen groups (labelled months; history flag = share of all months)\n\n'
-                 + summ.to_markdown(index=False) + '\n')
-    print((OUT / 'report.md').read_text())
+    print(f'STCS v3.8 cleaned files reproduced: {ok}')
     if not ok:
         raise SystemExit('STCS v3.8 cleaned files NOT reproduced — see check_reproduce_stcs_v38.csv')
 

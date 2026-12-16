@@ -7,7 +7,6 @@ import time
 
 import numpy as np
 import pandas as pd
-import torch
 
 from ev_config import out_dir, EV_DIR, MIN_SENS
 
@@ -108,25 +107,6 @@ def step09_model(variant, n):
     return {c: p[p.cohort == c].reset_index(drop=True) for c in S09.COHORTS}, f'{variant} ({n})'
 
 
-def write_report(met, delta, n_boot, seeds):
-    tbl = pd.DataFrame([{
-        'model': r.model, 'cohort': r.cohort, 'positive months / patients': f'{r.events} / {r.positive_patients}',
-        'AUROC (95% CI)': f'{r.AUROC:.3f} ({r.AUROC_lo:.3f}-{r.AUROC_hi:.3f})',
-        'AUPRC (event rate)': f'{r.AUPRC:.3f} ({r.event_rate:.3f})'} for _, r in met.iterrows()])
-    dt = pd.DataFrame([{'model': r.model, 'reference': r.reference, 'cohort': r.cohort,
-                        'Δ AUROC (95% CI)': f'{r.delta:+.3f} ({r.lo:+.3f} to {r.hi:+.3f})'}
-                       for _, r in delta.iterrows()])
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 10 — STCS model fine-tuned on HCFMB development patients\n\n'
-                 f'42 shared predictors, {len(seeds)}-seed ensembles. Fine-tuning starts from the step-09 '
-                 '"STCS only" models; weights fitted on 640 HCFMB development patients, early stopping and Platt '
-                 'scaling on the other 160. General model = the model with all 100 predictors. Step-09 rows '
-                 f'repeated for comparison. 95% CIs: {n_boot} patient-clustered bootstrap resamples (paired for Δ). '
-                 '\n')
-        fh.write(tbl.to_markdown(index=False) + '\n\n')
-        fh.write('## Paired AUROC difference (fine-tuned − reference)\n\n' + dt.to_markdown(index=False) + '\n')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strategies', nargs='+', default=list(STRATEGIES), choices=list(STRATEGIES))
@@ -174,8 +154,6 @@ def main():
     met, delta = pd.DataFrame(met), pd.DataFrame(delta)
     met.to_csv(OUT / 'metrics.csv', index=False)
     delta.to_csv(OUT / 'delta_auroc.csv', index=False)
-    write_report(met, delta, args.n_boot, seeds)
-    print('\n' + (OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

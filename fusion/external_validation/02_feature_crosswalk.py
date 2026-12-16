@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from ev_config import out_dir, STCS_CLEANED, FUSION_DIR
-from crosswalk import CROSSWALK, BRAZIL_ONLY, selected_by_block, check_complete
+from crosswalk import CROSSWALK, selected_by_block, check_complete
 from brazil_io import load_visits
 
 OUT = out_dir('02_crosswalk')
@@ -56,17 +56,6 @@ def main():
 
     summ = pd.crosstab(cw['block'], cw['status'], margins=True, margins_name='total')
     summ.to_csv(OUT / 'status_summary.csv')
-
-    top = cw.dropna(subset=['mean_abs_ig']).sort_values('mean_abs_ig', ascending=False).head(20)
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 02 — feature crosswalk (100 model predictors)\n\n')
-        fh.write('## Status by block\n\n' + summ.to_markdown() + '\n\n')
-        fh.write('## The 20 predictors with the largest attribution in Late-Gated, and their HCFMB status\n\n')
-        fh.write(top[['feature', 'pathway', 'mean_abs_ig', 'perm_delta_auroc', 'status']].to_markdown(index=False) + '\n\n')
-        fh.write('## Absent predictors\n\n')
-        fh.write(cw.loc[cw.status == 'absent', ['feature', 'block', 'stcs_train_reference', 'note']].to_markdown(index=False) + '\n\n')
-        fh.write('## HCFMB columns without an STCS predictor\n\n' + ', '.join(BRAZIL_ONLY) + '\n')
-    print((OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

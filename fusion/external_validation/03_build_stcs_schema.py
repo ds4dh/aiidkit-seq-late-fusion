@@ -296,19 +296,7 @@ def main():
     qc = qc_table(df, cols)
     qc.to_csv(OUT / 'qc_by_column.csv', index=False)
 
-    lab = df[TARGET_COL]
-    capped = df[df['obs_end_days'] <= 3600]
-    with open(OUT / 'decisions.md', 'w') as fh:
-        fh.write('# Step 03 — HCFMB in STCS raw format\n\n')
-        fh.write(f'- transplants: {df.patientkey.nunique()}\n- rows: {len(df)} '
-                 f'({len(capped)} within the 120-window cap)\n')
-        fh.write(f'- labels (within cap): 1 = {(capped[TARGET_COL] == 1).sum()}, '
-                 f'0 = {(capped[TARGET_COL] == 0).sum()}, -100 = {(capped[TARGET_COL] == -100).sum()}\n')
-        fh.write(f'- positive rate among labelled rows (within cap): '
-                 f'{capped[TARGET_COL].eq(1).sum() / capped[TARGET_COL].isin([0, 1]).sum():.4f}\n')
-        fh.write(f'- censored rows per transplant (should be 1, as in STCS): '
-                 f'{lab.eq(-100).groupby(df.patientkey).sum().value_counts().to_dict()}\n')
-    print((OUT / 'decisions.md').read_text())
+    print(f'{df.patientkey.nunique()} transplants, {len(df)} rows, labels: {df[TARGET_COL].value_counts().to_dict()}')
 
 
 if __name__ == '__main__':

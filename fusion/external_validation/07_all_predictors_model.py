@@ -16,7 +16,7 @@ from ev_config import out_dir, FUSION_DIR, PRED_07
 from crosswalk import CROSSWALK
 from brazil_io import patients
 
-from fusion_config import TRAIN_CSV, TEST_CSV, SEEDS, TARGET_COL
+from fusion_config import TRAIN_CSV, TEST_CSV, SEEDS
 from data import load_sequences
 from models import LateGated
 from io_utils import load_model, load_meta
@@ -308,33 +308,6 @@ def main():
     per = pd.DataFrame(prow)
     met.to_csv(OUT / 'metrics.csv', index=False)
     per.to_csv(OUT / 'metrics_by_period.csv', index=False)
-
-    def ci(r, k, f='{:.3f}'):
-        return f"{f.format(r[k])} [{f.format(r[k + '_lo'])}-{f.format(r[k + '_hi'])}]"
-
-    tbl = pd.DataFrame([{
-        'scenario': r['scenario'], 'patients': r['patients'], 'patient-months': r['patient_months'],
-        'events (%)': f"{r['events']} ({100 * r['event_rate']:.2f}%)", 'AUROC': ci(r, 'AUROC'), 'AUPRC': ci(r, 'AUPRC'),
-        'sens @ STCS thr': ci(r, 'sensitivity'), 'spec @ STCS thr': ci(r, 'specificity'),
-        'cal. slope': ci(r, 'cal_slope', '{:.2f}'), 'CITL': ci(r, 'cal_in_the_large', '{:.2f}'),
-        'O/E': f"{r['O_E']:.2f}"} for _, r in met.iterrows()])
-    piv = per.pivot(index='period', columns='scenario', values='AUROC').reindex([p[2] for p in PERIODS])
-    piv = piv[[s[1] for s in scenarios]]
-    piv.columns = [t for t, *_ in scenarios]
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 07 — original Late-Gated (GRU, h64, 10 seeds) on STCS test and HCFMB\n\n')
-        fh.write(f'Platt scaling and threshold frozen from the STCS validation set '
-                 f'(threshold {thr:.4f}, sensitivity >= {MIN_SENS} on validation). '
-                 f'{len(s_idx)} static and {len(d_idx)} longitudinal inputs are absent in HCFMB. '
-                 f'95% CIs: {n_boot} patient-clustered bootstrap resamples.\n\n'
-                 'Absent predictors: handled like missing values in STCS (STCS cleaning rules, step 04); '
-                 'center = predictions averaged over the six Swiss centers. A0 sets the absent predictors of '
-                 'the STCS test patients to the same missing values.\n\n')
-        fh.write(tbl.to_markdown(index=False) + '\n\n')
-        fh.write('AUPRC depends on the event rate (a random model scores the event rate), so compare it '
-                 'with the events (%) column, not across cohorts directly.\n\n')
-        fh.write('## AUROC by period of the predicted infection\n\n' + piv.round(3).to_markdown() + '\n')
-    print('\n' + (OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

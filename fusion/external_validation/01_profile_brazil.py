@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from ev_config import (out_dir, STCS_RAW, STCS_CLEANED, TARGET_COL, WINDOW_DAYS,
-                       MAX_FOLLOWUP_DAYS, MIN_FOLLOWUP_DAYS, STCS_REF)
+                       MAX_FOLLOWUP_DAYS, MIN_FOLLOWUP_DAYS)
 from brazil_io import load_visits, load_agent_types, add_agent_flags, window_index, eligible
 
 OUT = out_dir('01_profile')
@@ -206,20 +206,6 @@ def main():
                      ('bacterial_repeats', rp), ('label_rates', lr), ('baseline_comparison', bc)]:
         df.to_csv(OUT / f'{name}.csv', index=False)
     pm_br.to_csv(OUT / 'brazil_candidate_labels.csv', index=False)
-
-    type_counts = at.groupby('type')[['visits']].sum()
-    with open(OUT / 'report.md', 'w') as f:
-        f.write('# Step 01 — HCFMB export profile\n\n')
-        f.write('## Cohort structure\n\n' + cs.to_markdown(index=False) + '\n\n')
-        f.write('Sections below the agent table use ELIGIBLE transplants only. '
-                'STCS columns use the analytic cohort files (cleaned splits) for labels and the raw splits for baseline.\n\n')
-        f.write('## Infection agents by type (visit records, all transplants)\n\n' + type_counts.to_markdown() + '\n\n')
-        f.write('## Bacterial agents: records per episode (episode = same agent not seen in prior 30 days)\n\n'
-                + rp.head(15).to_markdown(index=False) + '\n\n')
-        f.write('## 30-day label rate per patient-month\n\n' + lr.to_markdown(index=False) + '\n\n')
-        f.write('## Baseline comparison\n\n' + bc.to_markdown(index=False) + '\n')
-
-    print((OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

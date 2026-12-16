@@ -145,18 +145,6 @@ CROSSWALK = {
     'Rej_Biops proven rj_Last30d': _e(X),
 }
 
-# HCFMB columns without an STCS predictor (listed in the step 02 report)
-BRAZIL_ONLY = [
-    'panel_reactive_antibody_pre_tx', 'diabetes_history_pre_tx', 'hypertension_history_pre_tx',
-    'dyslipidemia_history_pre_tx', 'smoking_history_pre_tx', 'myocardial_infarction_history_pre_tx',
-    'stroke_history_pre_tx', 'anti_hbs_status_pre_tx', 'dialysis_start_date_pre_tx',
-    'lab_hemoglobin_source_units', 'lab_potassium_source_units', 'idx_egfr_slope_source_units',
-    'donor_creatinine_source_units', 'donor_diabetes', 'donor_hypertension', 'donor_vascular_disease',
-    'double_j_stent_at_transplant', 'arterial_anastomosis_time_source_units',
-    'venous_anastomosis_time_source_units', 'consultation_type', 'in_maintenance_at_3_months',
-    'inf_suspected_infection', 'transplant_performed_externally',
-]
-
 
 # Pathogen-specific models (v3.8): the v3.7 predictors and these 8 inputs, built in step 06 from the
 # pathogens recorded at HCFMB visits, in the same way as Inf_Bacteria_Last30d.

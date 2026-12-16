@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from ev_config import out_dir, STCS_DIR, STCS_CLEANED, FUSION_DIR, TARGET_COL
+from ev_config import out_dir, STCS_DIR, STCS_CLEANED, FUSION_DIR
 from config import features_v37 as F37
 
 OUT = out_dir('04_cleaned')
@@ -81,25 +81,12 @@ def main():
 
     sel = F37.V37_FEATURES['selected']
     used = sel['static_cat'] + sel['static_cont'] + sel['dynamic_cont'] + sel['dynamic_binary']
-    lab = br[TARGET_COL]
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 04 — HCFMB cleaned with STCS training statistics\n\n')
-        fh.write(f'Original STCS cleaned files reproduced exactly: **{ok}**\n\n')
-        fh.write(checks.to_markdown(index=False) + '\n\n')
-        fh.write(f'- HCFMB cleaned: {br.patientkey.nunique()} transplants, {len(br)} rows, '
-                 f'{br.shape[1]} columns (same order as STCS), NaN = {int(br.isna().sum().sum())}\n')
-        fh.write(f'- labels: 1 = {(lab == 1).sum()}, 0 = {(lab == 0).sum()}, -100 = {(lab == -100).sum()}; '
-                 f'positive rate {lab.eq(1).sum() / lab.isin([0, 1]).sum():.4f}\n')
-        fh.write(f'- model inputs present: {sum(c in br.columns for c in used)} / {len(used)}\n\n')
-        desc = pd.DataFrame({'stcs_test_mean': ref[used].mean(), 'brazil_mean': br[used].mean(),
-                             'stcs_test_sd': ref[used].std(), 'brazil_sd': br[used].std()})
-        desc['smd'] = (desc['brazil_mean'] - desc['stcs_test_mean']) / np.sqrt(
-            (desc['stcs_test_sd'] ** 2 + desc['brazil_sd'] ** 2) / 2).replace(0, np.nan)
-        desc.round(3).to_csv(OUT / 'input_distribution_vs_stcs_test.csv')
-        fh.write('## Largest standardized mean differences (cleaned scale, before model scaling)\n\n')
-        fh.write(desc.reindex(desc['smd'].abs().sort_values(ascending=False).index).head(25)
-                 .round(3).to_markdown() + '\n')
-    print((OUT / 'report.md').read_text()[:3000])
+    desc = pd.DataFrame({'stcs_test_mean': ref[used].mean(), 'brazil_mean': br[used].mean(),
+                         'stcs_test_sd': ref[used].std(), 'brazil_sd': br[used].std()})
+    desc['smd'] = (desc['brazil_mean'] - desc['stcs_test_mean']) / np.sqrt(
+        (desc['stcs_test_sd'] ** 2 + desc['brazil_sd'] ** 2) / 2).replace(0, np.nan)
+    desc.round(3).to_csv(OUT / 'input_distribution_vs_stcs_test.csv')
+    print(f'STCS cleaned files reproduced: {ok}')
     if not ok:
         raise SystemExit('STCS cleaned files NOT reproduced — see check_reproduce_stcs.csv')
 

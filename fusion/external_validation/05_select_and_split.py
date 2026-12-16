@@ -115,21 +115,8 @@ def main():
                         index=vars_).round(3)
     smds.to_csv(OUT / 'smd.csv')
 
-    n_strata = cohort['stratum'].nunique()
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 05 — HCFMB cohort and fixed test / development split\n\n')
-        fh.write(f'- eligible transplants (step 03): {len(t)}\n'
-                 f'- excluded, transplanted at another center: {int(excluded.sum())} '
-                 f'(EXCLUDE_TRANSPLANTED_ELSEWHERE = {EXCLUDE_TRANSPLANTED_ELSEWHERE})\n'
-                 f'- analysis cohort: {len(cohort)} -> test {len(test_keys)} ({TEST_FRACTION:.0%}), '
-                 f'development {len(dev_keys)}\n'
-                 f'- stratified random split by patient on any infection x donor type x follow-up length '
-                 f'({n_strata} strata, seed {SPLIT_SEED})\n\n')
-        fh.write('## Cohort description\n\n' + bal.round(2).to_markdown() + '\n\n')
-        fh.write('## Standardized mean differences (|SMD| < 0.1 = balanced)\n\n'
-                 'Test vs development checks the split; test vs STCS test describes the case-mix difference '
-                 '(expected, not corrected).\n\n' + smds.to_markdown() + '\n')
-    print((OUT / 'report.md').read_text())
+    print(f'{len(t)} eligible, {int(excluded.sum())} transplanted elsewhere, cohort {len(cohort)}: '
+          f'test {len(test_keys)}, development {len(dev_keys)}')
 
 
 if __name__ == '__main__':

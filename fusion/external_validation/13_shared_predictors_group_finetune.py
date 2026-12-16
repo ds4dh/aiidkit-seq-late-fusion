@@ -150,35 +150,6 @@ def evaluate(group, fr, n_boot):
     return met, delta
 
 
-def write_report(met, delta, events, seeds, n_boot):
-    expl = set(events.group[events.exploratory])
-    tag = lambda g: f'{g} (exploratory)' if g in expl else g
-    ev = pd.DataFrame([{'group': tag(r.group), 'fit (640 patients)': r.fit, 'inner validation (160)': r.inner_val,
-                        'HCFMB test (344)': r.hcfmb_test} for _, r in events.iterrows()])
-    tbl = pd.DataFrame([{
-        'group': tag(r.group), 'cohort': r.cohort, 'model': r.model,
-        'positive months / patients': f'{r.positive_months} / {r.positive_patients}',
-        'AUROC (95% CI)': f'{r.AUROC:.3f} ({r.AUROC_lo:.3f}-{r.AUROC_hi:.3f})',
-        'AUPRC (event rate)': f'{r.AUPRC:.3f} ({r.event_rate:.3f})'} for _, r in met.iterrows()])
-    dt = pd.DataFrame([{'group': tag(r.group), 'cohort': r.cohort, 'reference': r.reference,
-                        'Δ AUROC group model fine-tuned on the group − reference (95% CI)':
-                            f'{r.delta:+.3f} ({r.lo:+.3f} to {r.hi:+.3f})'} for _, r in delta.iterrows()])
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 13 — group model fine-tuned on its group label vs general model fine-tuned on all bacteria\n\n'
-                 f'{len(seeds)}-seed ensembles, all models scored on the group label (negatives include months with '
-                 'other bacteria; months censored for the group outcome left out), same patient-months for every '
-                 'model. Transported: general model (100, step 08) and group model on the shared predictors '
-                 '(50, step 11), both trained on STCS only. Fine-tuned on HCFMB (all weights, lr 1e-4, 640 fit '
-                 'patients, early stopping on 160): general model on all bacteria (42, step 10) and group model '
-                 'on the group (50, this step). 95% CIs: '
-                 f'{n_boot} patient-clustered bootstrap resamples (paired for Δ). Exploratory: fewer than {MIN_POS} '
-                 'positive months in the inner validation set (early stopping) or in the HCFMB test set.\n\n')
-        fh.write('## HCFMB positive months of the group label\n\n' + ev.to_markdown(index=False) + '\n\n')
-        fh.write('## Discrimination on the group label\n\n' + tbl.to_markdown(index=False) + '\n\n')
-        fh.write('## Paired AUROC difference: group model fine-tuned on the group − reference\n\n'
-                 + dt.to_markdown(index=False) + '\n')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--groups', nargs='+', default=GROUPS, choices=GROUPS)
@@ -209,8 +180,6 @@ def main():
     met.to_csv(OUT / 'metrics.csv', index=False)
     delta.to_csv(OUT / 'delta_auroc.csv', index=False)
     events.to_csv(OUT / 'finetune_events.csv', index=False)
-    write_report(met, delta, events, seeds, args.n_boot)
-    print('\n' + (OUT / 'report.md').read_text())
 
 
 if __name__ == '__main__':

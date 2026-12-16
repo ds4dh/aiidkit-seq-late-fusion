@@ -139,30 +139,6 @@ def main():
     met = pd.DataFrame(rows)
     met.to_csv(OUT / 'metrics.csv', index=False)
 
-    def f3(r, k):
-        return f"{r[k]:.3f} ({r[k + '_lo']:.3f}-{r[k + '_hi']:.3f})" if pd.notna(r.get(k)) else '-'
-
-    tbl = pd.DataFrame([{
-        'group': r['group'], 'cohort': r['cohort'] + (' *' if r['low_events'] else ''),
-        'positive months / patients': f"{r['positive_months']} / {r['positive_patients']}",
-        'group model AUROC': f3(r, 'AUROC'),
-        'general model AUROC': f"{r['general_AUROC']:.3f}" if pd.notna(r.get('general_AUROC')) else '-',
-        'Δ AUROC (group − general)': (f"{r['delta_AUROC']:+.3f} ({r['delta_lo']:+.3f} to {r['delta_hi']:+.3f})"
-                                      if pd.notna(r.get('delta_AUROC')) else '-'),
-        'AUPRC group / general (event rate)': (f"{r['AUPRC']:.3f} / {r['general_AUPRC']:.3f} ({r['event_rate']:.3f})"
-                                               if pd.notna(r.get('AUPRC')) else '-')} for _, r in met.iterrows()])
-    with open(OUT / 'report.md', 'w') as fh:
-        fh.write('# Step 08 — pathogen-group models (v3.8, 108 predictors) vs the general model\n\n'
-                 'Each group model is scored on its own group label: positives = months followed by an infection '
-                 'of the group; negatives = all other months, including months with other bacteria (the label the '
-                 'group models were trained on, as in evaluate_pathogens.py). '
-                 'General model = the model with all 100 predictors (all bacteria), step-07 predictions on the '
-                 'same months and label. Group models: Platt scaling frozen from STCS validation; absent inputs '
-                 f'handled as in step 07 (STCS cleaning rules). 95% CIs: {n_boot} patient-clustered bootstrap resamples (paired for Δ). '
-                 f'* fewer than {MIN_POS} positive months: interpret with caution.\n\n')
-        fh.write(tbl.to_markdown(index=False) + '\n')
-    print('\n' + (OUT / 'report.md').read_text())
-
 
 if __name__ == '__main__':
     main()
