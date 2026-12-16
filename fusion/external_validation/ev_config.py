@@ -51,9 +51,9 @@ DEV_INNER_VAL = 0.20
 DEV_INNER_SEED = 20261122
 MIN_SENS = 0.80                         # operating point: most specific threshold with sensitivity >= 0.80
 
-# Predictions of the published model (step 07), read by later steps
+# Predictions of the model with all predictors (step 07), read by later steps
 PRED_07 = {
-    'stcs_published': 'predictions_STCS_published.csv',
+    'stcs_all': 'predictions_STCS_all_predictors.csv',
     'hcfmb_primary': 'predictions_A1_test.csv',
     'hcfmb_cohort': 'predictions_A1_cohort.csv',
 }
