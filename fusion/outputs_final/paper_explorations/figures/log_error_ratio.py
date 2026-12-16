@@ -100,7 +100,7 @@ def load_panel_a(ablation_path, descriptive_path):
 def load_panel_b(attrib_path, top_n=TOP_N):
     """Return the top_n longitudinal predictors by mean absolute attribution."""
     df = pd.read_csv(attrib_path)
-    dy = df[df['modality'] == 'dynamic'].copy()
+    dy = df.copy()
     keep = ~dy['feature'].astype(str).apply(
         lambda s: any(x in s for x in EXCLUDE_SUBSTRINGS))
     dy = dy[keep].sort_values('mean_abs_ig', ascending=False).head(top_n)
@@ -163,7 +163,7 @@ def main():
     """Draw and save the figure and print the values."""
     ablation = '../../../outputs_final/paper_stats/paired_tests_llr_ablation.csv'
     descriptive = '../../../outputs_final/paper_stats/all_models_descriptive.csv'
-    attrib = '../../../outputs_final/attribution_results_compute_perm_500_llr/attribution_per_feature.csv'
+    attrib = '../../../outputs_final/attribution/llr/dynamic_attribution.csv'
     out = OUT
     d = load_panel_a(ablation, descriptive)
     dy = load_panel_b(attrib)
