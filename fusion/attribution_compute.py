@@ -2,7 +2,7 @@
 pathway and permutation importance with patient-clustered bootstrap CIs.
 
 Nominal baseline predictors and transplantation year are not attributed. Figure: attribution_plot.py.
-Run with USE_LLR = False (figure 6) and USE_LLR = True (log error-ratio figure).
+Run with USE_LLR = False (figure 6) and USE_LLR = True (appendix figure 1).
 """
 
 import json
