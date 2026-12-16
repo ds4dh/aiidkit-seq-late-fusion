@@ -1,4 +1,4 @@
-"""Figure 7: effect of the log error-ratio.
+"""Appendix figure 1: effect of the log error-ratio.
 
 A: test AUROC of each recurrent model without the log error-ratio and the increment with it.
    Error bars are the 95% CI of the increment from the paired bootstrap (statistical_test.py, family B).
@@ -7,7 +7,7 @@ B: the five longitudinal predictors with the largest mean absolute attribution
    in Late-Gated trained with the log error-ratio (attribution_compute.py with USE_LLR = True).
 
 The change in specificity at sensitivity >= 0.80 is printed, not plotted.
-Inputs: paired_tests_llr_ablation.csv, all_models_descriptive.csv and attribution_per_feature.csv.
+Inputs: paired_tests_llr_ablation.csv, all_models_descriptive.csv and dynamic_attribution.csv.
 Output: SVG and PNG.
 """
 
@@ -33,7 +33,7 @@ C_INK   = '#333333'
 ARCH_ORDER = ['Concat-seq', 'D-seq', 'Late-Linear', 'Late-Gated']
 DISPLAY = {'Concat-seq': 'GRU-Naïve', 'D-seq': 'GRU-Dyn'}  # manuscript names
 
-# Display names of the predictors in attribution_per_feature.csv
+# Display names of the predictors in dynamic_attribution.csv
 LABELS = {
     'Log-error ratio': 'Log error-ratio',
     'Lab_Creatinine (\u00b5mol/l)_Last30d_mean': 'Creatinine',

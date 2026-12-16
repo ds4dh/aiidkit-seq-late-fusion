@@ -1,4 +1,4 @@
-"""Test-set evaluation of the pathogen-specific models (Figure 8), with the procedure of statistical_test.py.
+"""Test-set evaluation of the pathogen-specific models (Figure 3), with the procedure of statistical_test.py.
 
 Each model is Late-Gated with 108 predictors, trained on infection with one pathogen group.
 Positives are the group's patient-months; negatives are all other valid patient-months.

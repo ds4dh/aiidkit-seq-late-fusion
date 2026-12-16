@@ -1,4 +1,4 @@
-"""Settings of the clustering analysis of the longitudinal-pathway embeddings (Figure 6).
+"""Settings of the clustering analysis of the longitudinal-pathway embeddings (Figure 7).
 
 The analysis uses one trained Late-Gated model (seed 42, hidden size 64).
 A scaler is fitted on the training embeddings and used for all splits.

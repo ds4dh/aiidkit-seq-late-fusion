@@ -1,4 +1,4 @@
-"""Profile step 3: Figure 6, drawn from the outputs of profile steps 1 and 2.
+"""Profile step 3: Figure 7, drawn from the outputs of profile steps 1 and 2.
 
 One row per month (1, 5 and 11):
   A: 2-D UMAP of the dyn_head embeddings, coloured by cluster, for display only.
@@ -336,7 +336,7 @@ def draw_heatmap(ax, sig_a, order, cols, src_of, topsets, ylabels, ycolors):
 
 
 def main():
-    """Draw and save Figure 6."""
+    """Draw and save Figure 7."""
     plt.rcParams.update(RC)
     for p in (LABELS_PARQUET, PROFILE_CSV, SUMMARY_CSV, SIG_CSV):
         if not os.path.exists(p):

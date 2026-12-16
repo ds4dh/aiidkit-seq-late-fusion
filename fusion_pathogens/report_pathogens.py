@@ -1,4 +1,4 @@
-"""Figure 8 and a reference table for the pathogen-specific models, from the outputs of evaluate_pathogens.py.
+"""Figure 3 and a reference table for the pathogen-specific models, from the outputs of evaluate_pathogens.py.
 
 A: test AUROC (95% CI) of each pathogen-specific model over the whole follow-up.
 B: ROC curves with the operating point (sensitivity >= 0.80, threshold fitted on validation).
@@ -140,7 +140,7 @@ def panel_cm(ax, r, show_ylabels):
 
 
 def make_figure(rows, path_base):
-    """Draw and save Figure 8."""
+    """Draw and save Figure 3."""
     fig = plt.figure(figsize=(6.6, 4.8))
     # Top row: panels A and B. Bottom row: one confusion matrix per group.
     VGAP = 0.02

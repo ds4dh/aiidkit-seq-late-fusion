@@ -1,10 +1,10 @@
-"""Cohort, follow-up and split numbers of the manuscript, Table 1 and Supplementary Table 8.
+"""Cohort, follow-up and split numbers of the manuscript, Table 1 and appendix table 3.
 
 The analytic cohort contains the patients with at least one patient-month with a 0/1 label.
 Follow-up is the number of evaluable patient-months, including the pre-transplant month.
 
 Outputs in the working directory:
-  cohort_summary.txt, cohort_summary.json, table1_analytic.csv, table1_all_patients.csv, supp_table8.txt
+  cohort_summary.txt, cohort_summary.json, table1_analytic.csv, table1_all_patients.csv, supp_table3.txt
 """
 
 import json
@@ -279,7 +279,7 @@ with open('cohort_summary.json', 'w') as f:
     json.dump(summary, f, indent=2)
 print('\nSaved: cohort_summary.txt, cohort_summary.json, table1_analytic.csv, table1_all_patients.csv')
 
-# 6. Supplementary Table 8: baseline characteristics by split
+# 6. Appendix table 3: baseline characteristics by split
 section('6. SUPPLEMENTARY TABLE 8 (analytic cohort, by split)')
 T1_CONT = CONT_VARS
 T1_CAT = ['Patient Sex', 'Dialysis Type (Pre-Tx)', 'Donor Type',
@@ -308,5 +308,5 @@ lines.append('Patients with ≥1 bacterial infection during follow-up|' + '|'.jo
     f'{int(d["ever_infected"].sum()):,} ({100 * d["ever_infected"].mean():.1f}%)' for _, d in groups))
 
 print('\n'.join(lines))
-with open('supp_table8.txt', 'w') as f:
+with open('supp_table3.txt', 'w') as f:
     f.write('\n'.join(lines))
